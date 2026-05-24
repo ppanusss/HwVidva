@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TPAT3 วิทยาศาสตร์-เทคโนโลยี</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-sec: #f5f5f3;
+    --bg-ter: #eeecea;
+    --text: #1a1a18;
+    --text-sec: #6b6b67;
+    --text-ter: #9a9a96;
+    --border: rgba(0,0,0,0.1);
+    --border-sec: rgba(0,0,0,0.18);
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --bg-sec: #242422;
+      --bg-ter: #2e2e2c;
+      --text: #f0ede8;
+      --text-sec: #a0a09c;
+      --text-ter: #6e6e6a;
+      --border: rgba(255,255,255,0.1);
+      --border-sec: rgba(255,255,255,0.18);
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-ter);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  #app {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    width: 100%;
+    max-width: 600px;
+    overflow: hidden;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* START SCREEN */
+  #start-screen { padding: 3rem 2.5rem; text-align: center; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-sec);
+    border: 0.5px solid var(--border-sec);
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin-bottom: 2rem;
+  }
+  .start-title {
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 0.75rem;
+  }
+  .divider {
+    width: 36px;
+    height: 1px;
+    background: var(--border-sec);
+    margin: 1.5rem auto;
+  }
+  .start-sub {
+    font-size: 14px;
+    color: var(--text-sec);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .start-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    padding: 1.25rem;
+    background: var(--bg-sec);
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+  }
+  .meta-item { text-align: center; }
+  .meta-num { font-size: 22px; font-weight: 500; color: var(--text); }
+  .meta-label { font-size: 11px; color: var(--text-ter); margin-top: 3px; }
+  .btn-start {
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--radius);
+    padding: 13px 44px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: opacity 0.15s;
+    font-family: inherit;
+  }
+  .btn-start:hover { opacity: 0.82; }
+
+  /* QUIZ SCREEN */
+  #quiz-screen { padding: 2rem 2.5rem; }
+  .progress-bar-wrap {
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--text);
+    border-radius: 2px;
+    transition: width 0.45s ease;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .q-counter { font-size: 12px; color: var(--text-ter); letter-spacing: 0.04em; }
+  .q-tag {
+    font-size: 11px;
+    color: var(--text-sec);
+    background: var(--bg-sec);
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 11px;
+  }
+  .question-text {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 1.75rem;
+  }
+  .options { display: flex; flex-direction: column; gap: 9px; }
+  .opt-btn {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: border-color 0.15s, background 0.15s;
+    line-height: 1.5;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--border-sec);
+    background: var(--bg-sec);
+  }
+  .opt-btn.correct { border-color: #1D9E75; background: #E1F5EE; color: #085041; }
+  .opt-btn.wrong { border-color: #E24B4A; background: #FCEBEB; color: #501313; }
+  .opt-btn:disabled { cursor: default; }
+  .opt-label { font-weight: 500; min-width: 18px; color: var(--text-ter); flex-shrink: 0; }
+  .opt-btn.correct .opt-label { color: #1D9E75; }
+  .opt-btn.wrong .opt-label { color: #E24B4A; }
+  .explanation {
+    margin-top: 1.25rem;
+    padding: 13px 15px;
+    background: var(--bg-sec);
+    border-radius: var(--radius);
+    border-left: 2px solid var(--border-sec);
+    font-size: 13px;
+    color: var(--text-sec);
+    line-height: 1.65;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .next-wrap { margin-top: 1.5rem; text-align: right; display: none; }
+  .next-wrap.show { display: block; }
+  .btn-next {
+    background: transparent;
+    border: 0.5px solid var(--border-sec);
+    border-radius: var(--radius);
+    padding: 9px 22px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+    transition: background 0.15s;
+  }
+  .btn-next:hover { background: var(--bg-sec); }
+
+  /* RESULT SCREEN */
+  #result-screen { padding: 3rem 2.5rem; text-align: center; }
+  .score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-sec);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+  }
+  .score-num { font-size: 34px; font-weight: 500; line-height: 1; }
+  .score-denom { font-size: 12px; color: var(--text-ter); margin-top: 3px; }
+  .result-title { font-size: 20px; font-weight: 500; margin-bottom: 0.5rem; }
+  .result-msg { font-size: 14px; color: var(--text-sec); line-height: 1.7; margin-bottom: 2rem; }
+  .result-breakdown { display: flex; gap: 10px; justify-content: center; margin-bottom: 2.5rem; }
+  .rb-item {
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    background: var(--bg-sec);
+    border: 0.5px solid var(--border);
+  }
+  .rb-num { font-size: 22px; font-weight: 500; }
+  .rb-label { font-size: 11px; color: var(--text-ter); margin-top: 3px; }
+  .rb-correct .rb-num { color: #1D9E75; }
+  .rb-wrong .rb-num { color: #E24B4A; }
+  .btn-retry {
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--radius);
+    padding: 11px 30px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    margin-right: 8px;
+    transition: opacity 0.15s;
+  }
+  .btn-retry:hover { opacity: 0.82; }
+
+  @media (max-width: 500px) {
+    #start-screen, #quiz-screen, #result-screen { padding: 2rem 1.5rem; }
+    .start-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="start-screen" class="screen active">
+    <div class="badge">TPAT3 · วิทยาศาสตร์และเทคโนโลยี</div>
+    <h1 class="start-title">ทดสอบความรู้<br>วิทยาศาสตร์-เทคโนโลยี</h1>
+    <div class="divider"></div>
+    <p class="start-sub">โจทย์รูปแบบ TPAT3 ที่เชื่อมโยงกับข่าวสาร<br>และพัฒนาการจริงในโลกวิทยาศาสตร์</p>
+    <div class="start-meta">
+      <div class="meta-item">
+        <div class="meta-num">5</div>
+        <div class="meta-label">ข้อ</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">5</div>
+        <div class="meta-label">ตัวเลือก</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-num">ม.ปลาย</div>
+        <div class="meta-label">ระดับ</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">เริ่มทำข้อสอบ</button>
+  </div>
+
+  <div id="quiz-screen" class="screen">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div class="q-header">
+      <span class="q-counter" id="q-counter">ข้อที่ 1 / 5</span>
+      <span class="q-tag" id="q-tag"></span>
+    </div>
+    <p class="question-text" id="question-text"></p>
+    <div class="options" id="options-container"></div>
+    <div class="explanation" id="explanation"></div>
+    <div class="next-wrap" id="next-wrap">
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">ข้อถัดไป →</button>
+    </div>
+  </div>
+
+  <div id="result-screen" class="screen">
+    <div class="badge">ผลการทดสอบ</div>
+    <div class="score-circle">
+      <div class="score-num" id="score-num">0</div>
+      <div class="score-denom">/ 5 ข้อ</div>
+    </div>
+    <h2 class="result-title" id="result-title"></h2>
+    <p class="result-msg" id="result-msg"></p>
+    <div class="result-breakdown">
+      <div class="rb-item rb-correct">
+        <div class="rb-num" id="rb-correct">0</div>
+        <div class="rb-label">ถูก</div>
+      </div>
+      <div class="rb-item rb-wrong">
+        <div class="rb-num" id="rb-wrong">0</div>
+        <div class="rb-label">ผิด</div>
+      </div>
+    </div>
+    <button class="btn-retry" onclick="restart()">ทำใหม่อีกครั้ง</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    tag: "ชีววิทยา / ข่าวสาร",
+    text: "ในปี 2023 WHO ประกาศภาวะฉุกเฉินสิ้นสุดลงสำหรับ COVID-19 วัคซีน mRNA ที่ใช้รับมือกับโรคนี้ทำงานโดยกลไกใดต่อไปนี้ได้ถูกต้องที่สุด?",
+    options: [
+      "ฉีดไวรัสที่ตายแล้วเข้าร่างกายเพื่อให้ระบบภูมิคุ้มกันจดจำ",
+      "ส่งสาย mRNA เข้าสู่เซลล์เพื่อให้เซลล์ผลิตโปรตีน spike กระตุ้นภูมิคุ้มกัน",
+      "ฉีด antibody สำเร็จรูปจากผู้ที่หายป่วยแล้วโดยตรง",
+      "ใช้ไวรัสเวกเตอร์นำพา DNA ของเชื้อโรคเข้าสู่นิวเคลียสของเซลล์",
+      "กระตุ้น T-cell ด้วยสารเคมีสังเคราะห์โดยไม่ต้องอาศัย antigen"
+    ],
+    correct: 1,
+    explanation: "วัคซีน mRNA (เช่น Pfizer, Moderna) ส่งคำสั่งในรูป mRNA ให้เซลล์ของเราผลิตโปรตีน spike ของไวรัส ระบบภูมิคุ้มกันจึงเรียนรู้จดจำโปรตีนนี้ไว้ โดย mRNA จะถูกย่อยสลายหลังใช้งาน ไม่เข้าสู่นิวเคลียสและไม่แก้ไข DNA แต่อย่างใด"
+  },
+  {
+    tag: "เทคโนโลยีอวกาศ",
+    text: "ภารกิจ Artemis ของ NASA มีเป้าหมายหลักส่งนักบินอวกาศกลับสู่ดวงจันทร์ ข้อใดอธิบายสาเหตุที่การลงจอดบนดวงจันทร์ยากกว่าการลงจอดบนโลกได้ถูกต้องที่สุด?",
+    options: [
+      "ดวงจันทร์มีแรงโน้มถ่วงสูงกว่าโลก ทำให้ควบคุมความเร็วได้ยากกว่า",
+      "ดวงจันทร์ไม่มีชั้นบรรยากาศ จึงไม่สามารถใช้แรงต้านอากาศชะลอความเร็วได้",
+      "อุณหภูมิบนดวงจันทร์เย็นจัดจนระบบเชื้อเพลิงทำงานไม่ได้",
+      "ดวงจันทร์หมุนรอบตัวเองเร็วเกินไปทำให้จุดลงจอดเคลื่อนที่ตลอดเวลา",
+      "รังสีคอสมิกรบกวนระบบนำทาง GPS บนดวงจันทร์ทั้งหมด"
+    ],
+    correct: 1,
+    explanation: "ดวงจันทร์ไม่มีชั้นบรรยากาศ ยานจึงไม่มีแรงต้านอากาศ (aerodynamic drag) ช่วยชะลอความเร็ว ต้องใช้จรวดขับดันย้อนทิศทางทั้งหมดเพื่อลดความเร็วลง ทำให้ต้องการเชื้อเพลิงมากกว่าและควบคุมได้ยากกว่าการลงจอดบนโลกหรือดาวอังคารซึ่งมีบรรยากาศช่วย"
+  },
+  {
+    tag: "AI / เทคโนโลยี",
+    text: "การพัฒนา AI รุ่นใหม่อย่าง GPT-4 และ Gemini ใช้สถาปัตยกรรม Transformer เป็นหลัก กลไกสำคัญที่ทำให้ Transformer ประมวลผลภาษาได้ดีกว่าโมเดลรุ่นก่อนคืออะไร?",
+    options: [
+      "การใช้ recurrent loop ประมวลผลคำทีละคำตามลำดับเวลา",
+      "การเข้ารหัสความหมายทุกคำด้วยตัวเลขคงที่ในพจนานุกรม",
+      "กลไก Self-Attention ที่ช่วยให้โมเดลชั่งน้ำหนักความสัมพันธ์ระหว่างทุกคำพร้อมกัน",
+      "การคัดลอกโครงสร้างของสมองมนุษย์ทั้งหมดแบบ 1:1",
+      "การแบ่งประโยคออกเป็นส่วนย่อยแล้วประมวลผลแบบขนานด้วย CNN"
+    ],
+    correct: 2,
+    explanation: "กลไก Self-Attention (หรือ Multi-Head Attention) คือหัวใจของ Transformer ทำให้โมเดลสามารถเปรียบเทียบความสัมพันธ์ระหว่างทุกคำในประโยคพร้อมกัน (parallel) ไม่ใช่ทีละคำแบบ RNN ทำให้จับบริบทได้ดีกว่าและฝึกได้เร็วกว่าอย่างมีนัยสำคัญ"
+  },
+  {
+    tag: "เคมี / พลังงาน",
+    text: "แบตเตอรี่ Solid-State ที่ Toyota และผู้ผลิตรถยนต์หลายรายกำลังพัฒนา มีข้อดีเหนือแบตเตอรี่ Lithium-ion แบบ Liquid Electrolyte ที่ใช้อยู่ปัจจุบันในด้านใดมากที่สุด?",
+    options: [
+      "ราคาผลิตถูกกว่าและใช้วัสดุทั่วไปที่หาได้ง่ายกว่า",
+      "ความปลอดภัยสูงกว่าและมีพลังงานสะสมต่อน้ำหนักมากกว่า เพราะสารอิเล็กโทรไลต์แข็งไม่ติดไฟ",
+      "ชาร์จไฟได้ช้าลงแต่ทนทานต่ออุณหภูมิสูงได้ดีกว่า",
+      "ไม่ต้องใช้ลิเทียมเลย จึงลดปัญหาการขุดแร่ในประเทศกำลังพัฒนา",
+      "สามารถรีไซเคิลได้ 100% ทำให้เป็นมิตรกับสิ่งแวดล้อมอย่างสมบูรณ์"
+    ],
+    correct: 1,
+    explanation: "Solid-State Battery ใช้อิเล็กโทรไลต์แข็ง (เซรามิกหรือแก้ว) แทนของเหลวซึ่งติดไฟได้ ส่งผลให้ปลอดภัยกว่ามาก นอกจากนี้ยังให้ความหนาแน่นพลังงาน (energy density) สูงกว่า ทำให้รถยนต์ไฟฟ้าวิ่งได้ไกลขึ้น แม้ยังมีความท้าทายด้านต้นทุนการผลิตในระดับอุตสาหกรรม"
+  },
+  {
+    tag: "ชีววิทยา / พันธุศาสตร์",
+    text: "เทคโนโลยี CRISPR-Cas9 ที่ได้รับรางวัลโนเบลสาขาเคมี ปี 2020 ถูกนำมาใช้รักษาโรค Sickle Cell Disease เป็นครั้งแรกในปี 2023 CRISPR-Cas9 ทำงานโดยหลักการใด?",
+    options: [
+      "เพิ่มโปรตีนซ่อมแซมเข้าไปในเซลล์โดยตรงผ่านการฉีดยา",
+      "แทนที่เซลล์เม็ดเลือดแดงที่เสียหายด้วยเซลล์สังเคราะห์ใหม่",
+      "ใช้ RNA นำทาง (guide RNA) พา Cas9 ซึ่งเป็นเอนไซม์ตัดไปตัด DNA ณ ตำแหน่งที่กำหนด",
+      "กระตุ้นระบบภูมิคุ้มกันให้ค้นหาและทำลายเซลล์ที่มียีนผิดปกติ",
+      "คัดลอก DNA ส่วนที่ดีจากผู้บริจาคและฉีดเข้าสู่นิวเคลียสของผู้ป่วย"
+    ],
+    correct: 2,
+    explanation: "CRISPR-Cas9 ทำงานเหมือน 'กรรไกรตัดยีน' โดย guide RNA จะนำโปรตีน Cas9 ไปยังตำแหน่ง DNA ที่ต้องการแก้ไขอย่างแม่นยำ จากนั้น Cas9 ตัด DNA เพื่อปิดการทำงานของยีนที่ผิดปกติ หรือเปิดทางให้แทรก DNA ใหม่เข้าไปแทนที่ ในกรณี Sickle Cell จะกระตุ้นให้ร่างกายผลิต fetal hemoglobin ที่ทำงานได้ปกติ"
+  }
+];
+
+let current = 0, score = 0, answered = false;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startQuiz() {
+  current = 0; score = 0; answered = false;
+  showScreen('quiz-screen');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  answered = false;
+  document.getElementById('q-counter').textContent = `ข้อที่ ${current + 1} / ${questions.length}`;
+  document.getElementById('q-tag').textContent = q.tag;
+  document.getElementById('question-text').textContent = q.text;
+  document.getElementById('progress-fill').style.width = `${(current / questions.length) * 100}%`;
+
+  const labels = ['ก', 'ข', 'ค', 'ง', 'จ'];
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-label">${labels[i]}.</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    container.appendChild(btn);
+  });
+
+  document.getElementById('explanation').className = 'explanation';
+  document.getElementById('next-wrap').className = 'next-wrap';
+  document.getElementById('btn-next').textContent = current < questions.length - 1 ? 'ข้อถัดไป →' : 'ดูผลลัพธ์ →';
+}
+
+function selectAnswer(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[i].classList.add(i === q.correct ? 'correct' : 'wrong');
+  if (i !== q.correct) btns[q.correct].classList.add('correct');
+  if (i === q.correct) score++;
+
+  const exp = document.getElementById('explanation');
+  exp.textContent = '💡 ' + q.explanation;
+  exp.className = 'explanation show';
+  document.getElementById('next-wrap').className = 'next-wrap show';
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) renderQuestion();
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('score-num').textContent = score;
+  document.getElementById('rb-correct').textContent = score;
+  document.getElementById('rb-wrong').textContent = questions.length - score;
+
+  const titles = ['ลองอีกครั้งนะ', 'เริ่มต้นดีแล้ว', 'ผ่านเกณฑ์แล้ว', 'ทำได้ดีมาก', 'เยี่ยมมาก', 'คะแนนเต็ม!'];
+  const msgs = [
+    'อย่าเพิ่งท้อ — ลองทบทวนเนื้อหาแล้วมาใหม่',
+    'ทิศทางดี ลองทบทวนบทความวิทยาศาสตร์เพิ่มเติม',
+    'ฐานความรู้ดี ฝึกอีกนิดก็พร้อมสอบ TPAT3',
+    'ความเข้าใจแน่นมาก พร้อมลุย TPAT3 แล้ว',
+    'ใกล้สมบูรณ์แล้ว ทบทวนข้อที่ผิดแล้วก็พร้อม',
+    'ยอดเยี่ยม เชี่ยวชาญทุกหัวข้อ!'
+  ];
+  document.getElementById('result-title').textContent = titles[score];
+  document.getElementById('result-msg').textContent = msgs[score];
+  showScreen('result-screen');
+}
+
+function restart() { startQuiz(); }
+</script>
+</body>
+</html>
