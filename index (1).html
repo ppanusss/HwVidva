@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TPAT3 Quiz — วิทยาศาสตร์ & เทคโนโลยี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-2: #f7f7f5;
+    --bg-3: #f0efec;
+    --text: #1a1a18;
+    --text-2: #5a5a56;
+    --text-3: #9a9a94;
+    --border: rgba(26,26,24,0.12);
+    --border-2: rgba(26,26,24,0.22);
+    --border-3: rgba(26,26,24,0.32);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --green-bg: #EAF3DE;
+    --green-border: #3B6D11;
+    --green-text: #27500A;
+    --red-bg: #FCEBEB;
+    --red-border: #A32D2D;
+    --red-text: #791F1F;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a;
+      --bg-2: #242422;
+      --bg-3: #2c2c2a;
+      --text: #f0efec;
+      --text-2: #aaa9a4;
+      --text-3: #6a6a64;
+      --border: rgba(240,239,236,0.1);
+      --border-2: rgba(240,239,236,0.18);
+      --border-3: rgba(240,239,236,0.28);
+      --green-bg: #173404;
+      --green-border: #639922;
+      --green-text: #C0DD97;
+      --red-bg: #501313;
+      --red-border: #E24B4A;
+      --red-text: #F7C1C1;
+    }
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem 4rem;
+    min-height: 100vh;
+  }
+
+  #app {
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ─── HOME ─── */
+  .home-header { margin-bottom: 2.5rem; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    border: 0.5px solid var(--border-2);
+    border-radius: var(--radius-md);
+    padding: 4px 10px;
+    margin-bottom: 1.1rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .home-title {
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+
+  .home-sub {
+    font-size: 15px;
+    color: var(--text-2);
+    line-height: 1.65;
+  }
+
+  .section-label {
+    font-size: 12px;
+    color: var(--text-3);
+    margin-bottom: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+
+  .topic-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    text-align: left;
+    font-family: 'Sarabun', sans-serif;
+    color: var(--text);
+    width: 100%;
+  }
+  .topic-card:hover { border-color: var(--border-2); background: var(--bg-2); }
+  .topic-card.selected { border-color: var(--border-3); background: var(--bg-2); }
+
+  .topic-icon { font-size: 20px; margin-bottom: 8px; display: block; color: var(--text-2); }
+  .topic-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .topic-desc { font-size: 12px; color: var(--text-3); }
+
+  .count-row { display: flex; gap: 8px; margin-bottom: 2rem; }
+  .count-btn {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .count-btn:hover { border-color: var(--border-2); background: var(--bg-2); }
+  .count-btn.selected { border-color: var(--border-3); background: var(--bg-2); }
+
+  .start-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--radius-lg);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .start-btn:hover { opacity: 0.82; }
+
+  /* ─── LOADING ─── */
+  .loading-screen { text-align: center; padding: 5rem 1rem; }
+  .loading-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 1.75rem; }
+  .dot {
+    width: 9px; height: 9px;
+    background: var(--text-3);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%, 80%, 100% { transform: scale(0.5); opacity: 0.3; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+  .loading-text { font-size: 16px; color: var(--text-2); margin-bottom: 6px; }
+  .loading-sub { font-size: 13px; color: var(--text-3); }
+
+  /* ─── QUIZ ─── */
+  .quiz-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .q-counter {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--text-3);
+    white-space: nowrap;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 1.5px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--text);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .quit-btn {
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: var(--text-3);
+    cursor: pointer;
+    font-family: 'Sarabun', sans-serif;
+    padding: 4px 0 4px 8px;
+  }
+  .quit-btn:hover { color: var(--text-2); }
+
+  .news-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-3);
+    border-left: 2px solid var(--border-2);
+    padding-left: 10px;
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .context-box {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.7;
+    padding: 12px 14px;
+    background: var(--bg-2);
+    border-left: 2px solid var(--border-2);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    margin-bottom: 14px;
+  }
+
+  .question-text {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 1.75rem;
+  }
+
+  .choices { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+
+  .choice-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    text-align: left;
+    color: var(--text);
+    line-height: 1.55;
+    transition: border-color 0.15s, background 0.15s;
+    width: 100%;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--border-2); background: var(--bg-2); }
+  .choice-btn:disabled { cursor: default; }
+
+  .choice-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-3);
+    min-width: 18px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .choice-btn.correct { border-color: var(--green-border); background: var(--green-bg); color: var(--green-text); }
+  .choice-btn.correct .choice-label { color: var(--green-border); }
+  .choice-btn.wrong { border-color: var(--red-border); background: var(--red-bg); color: var(--red-text); }
+  .choice-btn.wrong .choice-label { color: var(--red-border); }
+  .choice-btn.dim { opacity: 0.35; }
+
+  .explanation-box {
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    background: var(--bg-2);
+    margin-bottom: 1.25rem;
+  }
+  .exp-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-3);
+    font-family: 'IBM Plex Mono', monospace;
+    margin-bottom: 8px;
+  }
+  .exp-text { font-size: 14px; color: var(--text-2); line-height: 1.7; }
+
+  .next-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--radius-lg);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .next-btn:hover { opacity: 0.82; }
+
+  /* ─── RESULT ─── */
+  .result-header { margin-bottom: 2.5rem; }
+  .score-display { display: flex; align-items: baseline; gap: 6px; margin-bottom: 0.75rem; }
+  .score-num {
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    line-height: 1;
+  }
+  .score-denom { font-size: 24px; color: var(--text-3); font-family: 'IBM Plex Mono', monospace; }
+  .score-msg { font-size: 15px; color: var(--text-2); margin-bottom: 1.75rem; }
+
+  .result-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 2rem; }
+  .stat-card { background: var(--bg-2); border-radius: var(--radius-md); padding: 14px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 500; color: var(--text); font-family: 'IBM Plex Mono', monospace; }
+  .stat-lbl { font-size: 12px; color: var(--text-3); margin-top: 4px; }
+
+  .review-list { margin-bottom: 2rem; }
+  .review-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .review-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .review-dot.ok { background: #639922; }
+  .review-dot.no { background: #E24B4A; }
+
+  .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sec-btn {
+    padding: 14px;
+    background: none;
+    border: 0.5px solid var(--border-2);
+    border-radius: var(--radius-lg);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .sec-btn:hover { background: var(--bg-2); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    margin-top: 4rem;
+    font-size: 12px;
+    color: var(--text-3);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="home-header">
+      <span class="tag">TPAT3 · วิทยาศาสตร์ & เทคโนโลยี</span>
+      <h1 class="home-title">ข้อสอบจากข่าวจริง<br>สไตล์ TPAT3</h1>
+      <p class="home-sub">AI สร้างโจทย์จากเหตุการณ์วิทยาศาสตร์และเทคโนโลยีที่เกิดขึ้นจริง<br>ฝึกทักษะการอ่านและวิเคราะห์แบบ TPAT3</p>
+    </div>
+
+    <p class="section-label" style="margin-bottom:10px;">เลือกหัวข้อ (เลือกได้หลายข้อ)</p>
+    <div class="topic-grid">
+      <button class="topic-card selected" data-topic="space" onclick="toggleTopic(this)">
+        <span class="topic-icon"><i class="ti ti-rocket" aria-hidden="true"></i></span>
+        <div class="topic-name">อวกาศ & ดาราศาสตร์</div>
+        <div class="topic-desc">NASA, JWST, ดาวเคราะห์</div>
+      </button>
+      <button class="topic-card selected" data-topic="ai" onclick="toggleTopic(this)">
+        <span class="topic-icon"><i class="ti ti-cpu" aria-hidden="true"></i></span>
+        <div class="topic-name">AI & คอมพิวเตอร์</div>
+        <div class="topic-desc">ChatGPT, ควอนตัม, ชิป</div>
+      </button>
+      <button class="topic-card selected" data-topic="bio" onclick="toggleTopic(this)">
+        <span class="topic-icon"><i class="ti ti-dna" aria-hidden="true"></i></span>
+        <div class="topic-name">ชีววิทยา & สุขภาพ</div>
+        <div class="topic-desc">วัคซีน, จีโนม, โรคอุบัติใหม่</div>
+      </button>
+      <button class="topic-card selected" data-topic="climate" onclick="toggleTopic(this)">
+        <span class="topic-icon"><i class="ti ti-leaf" aria-hidden="true"></i></span>
+        <div class="topic-name">สิ่งแวดล้อม & พลังงาน</div>
+        <div class="topic-desc">โลกร้อน, นิวเคลียร์ฟิวชัน</div>
+      </button>
+    </div>
+
+
+    <button class="start-btn" onclick="startQuiz()">เริ่มทำข้อสอบ (5 ข้อ) →</button>
+  </div>
+
+  <!-- LOADING -->
+  <div class="screen" id="screen-loading">
+    <div class="loading-screen">
+      <div class="loading-dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="loading-text">AI กำลังสร้างโจทย์จากข่าวจริง</div>
+      <div class="loading-sub" id="loading-detail">กำลังเลือกหัวข้อ...</div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-nav">
+      <span class="q-counter" id="q-counter">01 / 10</span>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <button class="quit-btn" onclick="quitQuiz()">ออก</button>
+    </div>
+    <div class="news-tag" id="news-source"></div>
+    <div id="context-area"></div>
+    <div class="question-text" id="question-text"></div>
+    <div class="choices" id="choices"></div>
+    <div id="explanation-area" style="display:none;">
+      <div class="explanation-box">
+        <div class="exp-label">เฉลยและอธิบาย</div>
+        <div class="exp-text" id="exp-text"></div>
+      </div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">ข้อถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="screen-result">
+    <div class="result-header">
+      <span class="tag">ผลการทำข้อสอบ</span>
+      <div class="score-display">
+        <span class="score-num" id="score-num">0</span>
+        <span class="score-denom" id="score-denom">/ 10</span>
+      </div>
+      <div class="score-msg" id="score-msg"></div>
+    </div>
+    <div class="result-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-correct">0</div>
+        <div class="stat-lbl">ตอบถูก</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-wrong">0</div>
+        <div class="stat-lbl">ตอบผิด</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-pct">0%</div>
+        <div class="stat-lbl">คะแนน</div>
+      </div>
+    </div>
+    <div class="review-list" id="review-list"></div>
+    <div class="action-row">
+      <button class="sec-btn" onclick="showScreen('home')">กลับหน้าหลัก</button>
+      <button class="start-btn" onclick="startQuiz()">ทำอีกครั้ง</button>
+    </div>
+  </div>
+
+  <div class="footer">TPAT3 Quiz · Powered by Claude AI</div>
+</div>
+
+<script>
+  let selectedTopics = ['space','ai','bio','climate'];
+  let questionCount = 5;
+  let questions = [];
+  let current = 0;
+  let score = 0;
+  let results = [];
+
+  const topicMap = {
+    space: 'อวกาศและดาราศาสตร์ (NASA, กล้องโทรทรรศน์ James Webb, ดาวเคราะห์, การสำรวจอวกาศ)',
+    ai: 'ปัญญาประดิษฐ์และเทคโนโลยี (ChatGPT, คอมพิวเตอร์ควอนตัม, เซมิคอนดักเตอร์, หุ่นยนต์)',
+    bio: 'ชีววิทยาและสุขภาพ (วัคซีน mRNA, CRISPR, โรคติดเชื้ออุบัติใหม่, จีโนมิกส์)',
+    climate: 'สิ่งแวดล้อมและพลังงาน (การเปลี่ยนแปลงสภาพภูมิอากาศ, นิวเคลียร์ฟิวชัน, พลังงานหมุนเวียน)'
+  };
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+  }
+
+  function toggleTopic(el) {
+    const t = el.dataset.topic;
+    if (el.classList.contains('selected')) {
+      if (selectedTopics.length <= 1) return;
+      el.classList.remove('selected');
+      selectedTopics = selectedTopics.filter(x => x !== t);
+    } else {
+      el.classList.add('selected');
+      selectedTopics.push(t);
+    }
+  }
+
+
+  async function startQuiz() {
+    showScreen('loading');
+    questions = []; current = 0; score = 0; results = [];
+
+    const topicStr = selectedTopics.map(t => topicMap[t]).join(', ');
+    const msgs = [
+      'กำลังค้นหาข่าววิทยาศาสตร์ล่าสุด...',
+      'ออกแบบโจทย์สไตล์ TPAT3...',
+      'ตรวจสอบความถูกต้องของข้อมูล...',
+      'เตรียมคำอธิบายเฉลย...'
+    ];
+    let mi = 0;
+    const lt = setInterval(() => {
+      document.getElementById('loading-detail').textContent = msgs[mi % msgs.length];
+      mi++;
+    }, 1800);
+
+    const prompt = `สร้างข้อสอบวิทยาศาสตร์และเทคโนโลยีระดับ ม.ปลาย สไตล์ TPAT3 จำนวน ${questionCount} ข้อ
+
+หัวข้อ: ${topicStr}
+
+กฎสำคัญ:
+1. โจทย์ต้องอิงจากข่าวหรือเหตุการณ์จริงในช่วงปี 2022-2025 ระบุชื่อเหตุการณ์/งานวิจัย/ข่าวที่อ้างถึง
+2. รูปแบบ TPAT3: ให้อ่านสถานการณ์/บทความสั้น แล้วตอบคำถามเชิงวิเคราะห์ ไม่ใช่แค่ท่องจำ
+3. มี 5 ตัวเลือก (ก-จ) ที่ดูสมเหตุสมผลทั้งหมด แต่มีคำตอบเดียวที่ถูก
+4. คำถามทดสอบความเข้าใจเชิงลึก เช่น การอนุมาน การประยุกต์ใช้ การเปรียบเทียบ
+5. อธิบายเฉลยพร้อมหลักการทางวิทยาศาสตร์ที่เกี่ยวข้อง
+
+ตอบเป็น JSON เท่านั้น ไม่มีข้อความอื่น รูปแบบ:
+{"questions":[{"news_ref":"ชื่อข่าว/เหตุการณ์ และปี","context":"บทความ/สถานการณ์สั้น 2-4 ประโยค","question":"คำถาม","choices":{"ก":"...","ข":"...","ค":"...","ง":"...","จ":"..."},"answer":"ก","explanation":"อธิบายเฉลยพร้อมหลักการวิทยาศาสตร์ 2-3 ประโยค"}]}`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 6000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      clearInterval(lt);
+      const data = await res.json();
+      const raw = data.content.map(c => c.text || '').join('');
+      const clean = raw.replace(/```json|```/g, '').trim();
+      const parsed = JSON.parse(clean);
+      questions = parsed.questions;
+      showScreen('quiz');
+      renderQuestion();
+    } catch(e) {
+      clearInterval(lt);
+      showScreen('home');
+      alert('เกิดข้อผิดพลาดในการสร้างข้อสอบ กรุณาลองใหม่อีกครั้ง');
+    }
+  }
+
+  function renderQuestion() {
+    const q = questions[current];
+    const total = questions.length;
+    document.getElementById('q-counter').textContent =
+      String(current+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+    document.getElementById('progress-fill').style.width = (current / total * 100) + '%';
+    document.getElementById('news-source').innerHTML =
+      '<i class="ti ti-news" style="font-size:12px;vertical-align:-1px;margin-right:5px" aria-hidden="true"></i>' + (q.news_ref || '');
+
+    const ctx = document.getElementById('context-area');
+    ctx.innerHTML = q.context
+      ? '<div class="context-box">' + q.context + '</div>'
+      : '';
+
+    document.getElementById('question-text').textContent = q.question;
+
+    const choicesEl = document.getElementById('choices');
+    choicesEl.innerHTML = '';
+    Object.entries(q.choices).forEach(([key, val]) => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = '<span class="choice-label">' + key + '</span><span>' + val + '</span>';
+      btn.onclick = () => selectAnswer(key, q.answer, q.explanation);
+      choicesEl.appendChild(btn);
+    });
+
+    document.getElementById('explanation-area').style.display = 'none';
+  }
+
+  function selectAnswer(chosen, correct, explanation) {
+    const keys = Object.keys(questions[current].choices);
+    document.querySelectorAll('.choice-btn').forEach((btn, i) => {
+      const key = keys[i];
+      btn.disabled = true;
+      if (key === correct) btn.classList.add('correct');
+      else if (key === chosen) btn.classList.add('wrong');
+      else btn.classList.add('dim');
+    });
+
+    if (chosen === correct) score++;
+    results.push({ q: questions[current].question, correct: chosen === correct });
+
+    document.getElementById('exp-text').textContent = explanation;
+    document.getElementById('explanation-area').style.display = 'block';
+    document.getElementById('next-btn').textContent =
+      current === questions.length - 1 ? 'ดูผลลัพธ์ →' : 'ข้อถัดไป →';
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current >= questions.length) showResult();
+    else renderQuestion();
+  }
+
+  function showResult() {
+    const total = questions.length;
+    const pct = Math.round(score / total * 100);
+    document.getElementById('score-num').textContent = score;
+    document.getElementById('score-denom').textContent = '/ ' + total;
+    document.getElementById('stat-correct').textContent = score;
+    document.getElementById('stat-wrong').textContent = total - score;
+    document.getElementById('stat-pct').textContent = pct + '%';
+
+    const msgs = [
+      'ยอดเยี่ยม! พร้อมสอบ TPAT3 แล้ว 🎯',
+      'ดีมาก! ฝึกต่ออีกนิดจะสมบูรณ์แบบ',
+      'พอใช้ได้ ต้องทบทวนเพิ่มเติม',
+      'ยังต้องฝึกอีกมาก อย่าท้อ!'
+    ];
+    document.getElementById('score-msg').textContent =
+      msgs[pct >= 80 ? 0 : pct >= 60 ? 1 : pct >= 40 ? 2 : 3];
+
+    document.getElementById('review-list').innerHTML = results.map((r, i) =>
+      `<div class="review-item">
+        <span class="review-dot ${r.correct ? 'ok' : 'no'}"></span>
+        <span>${i+1}. ${r.q.length > 70 ? r.q.substring(0,70) + '…' : r.q}</span>
+      </div>`
+    ).join('');
+
+    showScreen('result');
+  }
+
+  function quitQuiz() {
+    if (confirm('ออกจากการทดสอบและกลับหน้าหลัก?')) showScreen('home');
+  }
+</script>
+</body>
+</html>
